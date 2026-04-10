@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop & Fertilizer Recommendation</title>
+</head>
+<body>
+    <h1>🌱 Crop & Fertilizer Recommendation</h1>
+
+    <form method="POST">
+        Temperature: <input type="number" name="temperature" required><br><br>
+        Humidity: <input type="number" name="humidity" required><br><br>
+        Moisture: <input type="number" name="moisture" required><br><br>
+        Soil Type: 
+        <select name="soil_type">
+            <option value="Sandy">Sandy</option>
+            <option value="Loamy">Loamy</option>
+            <option value="Clay">Clay</option>
+        </select><br><br>
+        Nitrogen: <input type="number" name="nitrogen" required><br><br>
+        Potassium: <input type="number" name="potassium" required><br><br>
+        Phosphorous: <input type="number" name="phosphorous" required><br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if crop %}
+        <h2>🌾 Crop: {{ crop }}</h2>
+        <h2>🧪 Fertilizer: {{ fertilizer }}</h2>
+        <h3>📊 Confidence Score: {{ confidence }}%</h3>
+        <h3>💡 Suggestions</h3>
+        <p>{{ explanation }}</p>
+    {% endif %}
+</body>
+</html>
